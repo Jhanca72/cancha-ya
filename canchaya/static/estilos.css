@@ -1,0 +1,401 @@
+:root {
+    color-scheme: light;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #18332b;
+    background: #f3f7f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.contenedor {
+    width: min(100% - 2rem, 960px);
+    margin-inline: auto;
+}
+
+.encabezado {
+    padding: 1.25rem 0;
+    color: #fff;
+    background: #176b4d;
+}
+
+.encabezado .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.marca {
+    color: inherit;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.navegacion a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.navegacion a:hover {
+    text-decoration: underline;
+}
+
+.formulario-cerrar-sesion {
+    display: inline;
+    margin: 0;
+}
+
+.formulario-cerrar-sesion button {
+    padding: 0;
+    border: 0;
+    color: #fff;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.formulario-cerrar-sesion button:hover {
+    text-decoration: underline;
+}
+
+.nombre-usuario {
+    font-weight: 700;
+}
+
+.contenido {
+    flex: 1;
+    padding-block: 2.5rem;
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+}
+
+.introduccion {
+    margin-top: 0;
+    color: #52645c;
+}
+
+.lista-canchas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.tarjeta-cancha {
+    padding: 1.25rem;
+    border: 1px solid #dce8df;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(24 51 43 / 6%);
+}
+
+.tarjeta-cancha h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+}
+
+.tipo-cancha {
+    margin: 0;
+    color: #52645c;
+}
+
+.precio {
+    margin-bottom: 0;
+    font-weight: 700;
+    color: #176b4d;
+}
+
+.sin-canchas {
+    margin-top: 1.5rem;
+}
+
+.formulario {
+    display: grid;
+    max-width: 440px;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.formulario-fecha {
+    grid-template-columns: minmax(200px, 1fr) auto;
+    align-items: end;
+}
+
+.formulario-filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    align-items: end;
+    gap: 1rem;
+    margin-block: 1.5rem;
+    padding: 1rem;
+    border: 1px solid #dce8df;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.formulario-filtros .campo input,
+.formulario-filtros .campo select {
+    min-width: 0;
+}
+
+.acciones-filtros {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.resumen-reservas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.tarjeta-resumen {
+    padding: 1rem;
+    border: 1px solid #dce8df;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.tarjeta-resumen h2 {
+    margin: 0;
+    color: #52645c;
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.tarjeta-resumen p {
+    margin: 0.5rem 0 0;
+    color: #176b4d;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.campo {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #aebfb4;
+    border-radius: 0.35rem;
+    font: inherit;
+}
+
+.campo-casilla {
+    display: flex;
+    align-items: center;
+}
+
+.campo-casilla input {
+    width: auto;
+}
+
+.boton {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.35rem;
+    color: #fff;
+    background: #176b4d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.boton-secundario {
+    color: #176b4d;
+    border: 1px solid #176b4d;
+    background: #fff;
+    text-decoration: none;
+}
+
+.boton-cancelar {
+    background: #a52a2a;
+}
+
+.estado-etiqueta {
+    display: inline-block;
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.estado-activa {
+    color: #155d36;
+    background: #e1f3e7;
+}
+
+.estado-cancelada {
+    color: #8a2020;
+    background: #fbe8e8;
+}
+
+.estado-finalizada {
+    color: #46534b;
+    background: #e8eee9;
+}
+
+.texto-no-cancelable {
+    color: #52645c;
+    font-size: 0.9rem;
+}
+
+.seccion-historial {
+    margin-top: 2rem;
+}
+
+.encabezado-pagina,
+.acciones-formulario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    border: 1px solid #dce8df;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.tabla-canchas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabla-canchas th,
+.tabla-canchas td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #dce8df;
+}
+
+.tabla-canchas th {
+    background: #eaf2ec;
+}
+
+.tabla-canchas tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.acciones-tabla form {
+    margin: 0;
+}
+
+.tabla-canchas td form {
+    margin: 0;
+}
+
+.tabla-reservas-admin {
+    min-width: 1050px;
+}
+
+.texto-secundario {
+    color: #52645c;
+    font-size: 0.9rem;
+}
+
+.paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.boton:disabled {
+    color: #52645c;
+    border-color: #cbd6ce;
+    background: #e8eee9;
+    cursor: not-allowed;
+}
+
+.mensaje {
+    padding: 0.8rem 1rem;
+    border-radius: 0.35rem;
+}
+
+.mensaje-exito {
+    color: #155d36;
+    background: #e1f3e7;
+}
+
+.mensaje-error {
+    color: #8a2020;
+    background: #fbe8e8;
+}
+
+.mensaje-aviso {
+    color: #76520b;
+    background: #fff2cc;
+}
+
+.tarjeta-error {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    border: 1px solid #dce8df;
+    border-radius: 0.75rem;
+    background: #fff;
+    text-align: center;
+}
+
+.codigo-error {
+    margin: 0;
+    color: #176b4d;
+    font-size: 3rem;
+    font-weight: 700;
+}
+
+.pie {
+    padding-block: 1rem;
+    color: #52645c;
+    border-top: 1px solid #dce8df;
+    background: #fff;
+}
+
+@media (max-width: 560px) {
+    .formulario-fecha {
+        grid-template-columns: 1fr;
+    }
+}

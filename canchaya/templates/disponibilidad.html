@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block titulo %}Disponibilidad · {{ cancha.nombre }} · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <section aria-labelledby="titulo-cancha">
+        <h1 id="titulo-cancha">{{ cancha.nombre }}</h1>
+        <p class="tipo-cancha">{{ cancha.tipo|capitalize }}</p>
+        <p class="precio">${{ "%.2f"|format(cancha.precio_hora) }} por hora</p>
+
+        <form class="formulario formulario-fecha" method="get">
+            <label class="campo" for="fecha">
+                Fecha
+                <input id="fecha" name="fecha" type="date" required
+                       min="{{ fecha_minima.isoformat() }}"
+                       max="{{ fecha_maxima.isoformat() }}"
+                       value="{{ fecha.isoformat() }}">
+            </label>
+            <button class="boton" type="submit">Ver horarios</button>
+        </form>
+
+        <h2>Horarios del {{ fecha.strftime("%d/%m/%Y") }}</h2>
+        <div class="tabla-contenedor">
+            <table class="tabla-canchas">
+                <thead>
+                    <tr>
+                        <th scope="col">Hora de inicio</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bloque in bloques %}
+                        <tr>
+                            <td>{{ bloque.hora.strftime("%H:%M") }} – {{ "%02d:00"|format(bloque.hora.hour + 1) }}</td>
+                            <td>{{ bloque.estado }}</td>
+                            <td>
+                                {% if bloque.estado == "Libre" %}
+                                    <form method="post" action="{{ url_for('reservas.crear_reserva') }}">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <input type="hidden" name="cancha_id" value="{{ cancha.id }}">
+                                        <input type="hidden" name="fecha" value="{{ fecha.isoformat() }}">
+                                        <input type="hidden" name="hora_inicio"
+                                               value="{{ bloque.hora.strftime('%H:%M') }}">
+                                        <button class="boton" type="submit">Reservar</button>
+                                    </form>
+                                {% else %}
+                                    <button class="boton boton-secundario" type="button" disabled>
+                                        {{ bloque.estado }}
+                                    </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}

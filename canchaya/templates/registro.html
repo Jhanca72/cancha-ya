@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block titulo %}Registrarse · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <h1>Crear cuenta</h1>
+    <form class="formulario" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="campo" for="nombre">
+            Nombre
+            <input id="nombre" name="nombre" type="text" required autocomplete="name"
+                   value="{{ request.form.get('nombre', '') }}">
+        </label>
+        <label class="campo" for="correo">
+            Correo electrónico
+            <input id="correo" name="correo" type="email" required autocomplete="email"
+                   value="{{ request.form.get('correo', '') }}">
+        </label>
+        <label class="campo" for="contrasena">
+            Contraseña
+            <input id="contrasena" name="contrasena" type="password" required minlength="6"
+                   autocomplete="new-password">
+        </label>
+        <label class="campo" for="confirmacion">
+            Confirmar contraseña
+            <input id="confirmacion" name="confirmacion" type="password" required minlength="6"
+                   autocomplete="new-password">
+        </label>
+        <button class="boton" type="submit">Registrarse</button>
+    </form>
+{% endblock %}

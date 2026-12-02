@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis reservas · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <h1>Mis reservas</h1>
+
+    {% if not proximas and not historial %}
+        <p class="sin-canchas">
+            Todavía no tienes reservas.
+            <a href="{{ url_for('paginas.inicio') }}">Ver canchas disponibles</a>
+        </p>
+    {% else %}
+        <section aria-labelledby="titulo-proximas">
+            <h2 id="titulo-proximas">Próximas</h2>
+            {% if proximas %}
+                <div class="tabla-contenedor">
+                    <table class="tabla-canchas">
+                        <thead>
+                            <tr>
+                                <th scope="col">Cancha</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Horario</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Precio total</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for elemento in proximas %}
+                                {% set reserva = elemento.reserva %}
+                                <tr>
+                                    <td>{{ reserva.cancha.nombre }}</td>
+                                    <td>{{ reserva.cancha.tipo }}</td>
+                                    <td>{{ reserva.fecha.strftime("%d/%m/%Y") }}</td>
+                                    <td>{{ reserva.hora_inicio.strftime("%H:%M") }} – {{ elemento.hora_fin.strftime("%H:%M") }}</td>
+                                    <td>
+                                        <span class="estado-etiqueta estado-{{ elemento.estado_visible }}">
+                                            {{ elemento.estado_visible|capitalize }}
+                                        </span>
+                                    </td>
+                                    <td>${{ "%.2f"|format(reserva.precio_total) }}</td>
+                                    <td>
+                                        {% if elemento.cancelable %}
+                                            <form method="post"
+                                                  action="{{ url_for('reservas.cancelar_reserva', reserva_id=reserva.id) }}"
+                                                  onsubmit="return confirm('¿Confirmas que deseas cancelar esta reserva?');">
+                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                                <button class="boton boton-cancelar" type="submit">
+                                                    Cancelar
+                                                </button>
+                                            </form>
+                                        {% else %}
+                                            <span class="texto-no-cancelable">
+                                                No cancelable (menos de 2 h)
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No tienes reservas próximas.</p>
+            {% endif %}
+        </section>
+
+        <section aria-labelledby="titulo-historial" class="seccion-historial">
+            <h2 id="titulo-historial">Historial</h2>
+            {% if historial %}
+                <div class="tabla-contenedor">
+                    <table class="tabla-canchas">
+                        <thead>
+                            <tr>
+                                <th scope="col">Cancha</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Horario</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Precio total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for elemento in historial %}
+                                {% set reserva = elemento.reserva %}
+                                <tr>
+                                    <td>{{ reserva.cancha.nombre }}</td>
+                                    <td>{{ reserva.cancha.tipo }}</td>
+                                    <td>{{ reserva.fecha.strftime("%d/%m/%Y") }}</td>
+                                    <td>{{ reserva.hora_inicio.strftime("%H:%M") }} – {{ elemento.hora_fin.strftime("%H:%M") }}</td>
+                                    <td>
+                                        <span class="estado-etiqueta estado-{{ elemento.estado_visible }}">
+                                            {{ elemento.estado_visible|capitalize }}
+                                        </span>
+                                    </td>
+                                    <td>${{ "%.2f"|format(reserva.precio_total) }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>Tu historial está vacío.</p>
+            {% endif %}
+        </section>
+    {% endif %}
+{% endblock %}

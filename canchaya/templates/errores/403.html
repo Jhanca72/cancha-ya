@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Acceso denegado · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <section class="tarjeta-error" aria-labelledby="titulo-error">
+        <p class="codigo-error">403</p>
+        <h1 id="titulo-error">Acceso denegado</h1>
+        <p>No tienes permiso para acceder a esta página.</p>
+        <a class="boton enlace-boton" href="{{ url_for('paginas.inicio') }}">Volver al inicio</a>
+    </section>
+{% endblock %}

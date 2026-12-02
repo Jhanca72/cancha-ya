@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block titulo %}Administrar canchas · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <div class="encabezado-pagina">
+        <div>
+            <h1>Administrar canchas</h1>
+            <p class="introduccion">Crea y actualiza las canchas disponibles.</p>
+        </div>
+        <a class="boton enlace-boton" href="{{ url_for('administracion.nueva_cancha') }}">
+            Nueva cancha
+        </a>
+    </div>
+
+    {% if canchas %}
+        <div class="tabla-contenedor">
+            <table class="tabla-canchas">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Precio por hora</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cancha in canchas %}
+                        <tr>
+                            <td>{{ cancha.nombre }}</td>
+                            <td>{{ cancha.tipo }}</td>
+                            <td>${{ "%.2f"|format(cancha.precio_hora) }}</td>
+                            <td>{{ "Activa" if cancha.activa else "Inactiva" }}</td>
+                            <td class="acciones-tabla">
+                                <a class="boton boton-secundario"
+                                   href="{{ url_for('administracion.editar_cancha', cancha_id=cancha.id) }}">
+                                    Editar
+                                </a>
+                                <form method="post"
+                                      action="{{ url_for('administracion.cambiar_estado_cancha', cancha_id=cancha.id) }}"
+                                      onsubmit="return confirm('¿Confirmas que deseas {{ 'desactivar' if cancha.activa else 'activar' }} esta cancha?');">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button class="boton boton-secundario" type="submit">
+                                        {{ "Desactivar" if cancha.activa else "Activar" }}
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="sin-canchas">Todavía no hay canchas registradas.</p>
+    {% endif %}
+{% endblock %}

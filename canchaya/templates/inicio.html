@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titulo %}Canchas disponibles · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <section aria-labelledby="titulo-canchas">
+        <h1 id="titulo-canchas">Nuestras canchas</h1>
+        <p class="introduccion">Conocé las canchas deportivas disponibles.</p>
+
+        {% if canchas %}
+            <div class="lista-canchas">
+                {% for cancha in canchas %}
+                    <article class="tarjeta-cancha">
+                        <h2>{{ cancha.nombre }}</h2>
+                        <p class="tipo-cancha">{{ cancha.tipo|capitalize }}</p>
+                        <p class="precio">${{ "%.2f"|format(cancha.precio_hora) }} por hora</p>
+                        <a class="boton enlace-boton"
+                           href="{{ url_for('reservas.detalle_cancha', cancha_id=cancha.id) }}">
+                            Ver disponibilidad
+                        </a>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="sin-canchas">No hay canchas activas disponibles en este momento.</p>
+        {% endif %}
+    </section>
+{% endblock %}

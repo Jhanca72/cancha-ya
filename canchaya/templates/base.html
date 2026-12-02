@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}CanchaYa{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor">
+            <a class="marca" href="{{ url_for('paginas.inicio') }}">CanchaYa</a>
+            <nav class="navegacion" aria-label="Navegación principal">
+                <a href="{{ url_for('paginas.inicio') }}">Inicio</a>
+                {% if current_user.is_authenticated %}
+                    {% if current_user.rol == "admin" %}
+                        <a href="{{ url_for('administracion.lista_canchas') }}">Canchas</a>
+                        <a href="{{ url_for('panel_reservas.lista_reservas') }}">Reservas</a>
+                    {% endif %}
+                    <a href="{{ url_for('reservas.mis_reservas') }}">Mis reservas</a>
+                    <span class="nombre-usuario">{{ current_user.nombre }}</span>
+                        <form class="formulario-cerrar-sesion" method="post"
+                              action="{{ url_for('autenticacion.logout') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit">Cerrar sesión</button>
+                        </form>
+                {% else %}
+                    <a href="{{ url_for('autenticacion.login') }}">Iniciar sesión</a>
+                    <a href="{{ url_for('autenticacion.registro') }}">Registrarse</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main class="contenedor contenido">
+        {% with mensajes = get_flashed_messages(with_categories=true) %}
+            {% if mensajes %}
+                <div class="mensajes">
+                    {% for categoria, mensaje in mensajes %}
+                        <p class="mensaje mensaje-{{ categoria }}"
+                           role="{{ 'alert' if categoria == 'error' else 'status' }}">
+                            {{ mensaje }}
+                        </p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block contenido %}{% endblock %}
+    </main>
+    <footer class="pie">
+        <div class="contenedor">CanchaYa · Canchas deportivas</div>
+    </footer>
+</body>
+</html>

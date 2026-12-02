@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Página no encontrada · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <section class="tarjeta-error" aria-labelledby="titulo-error">
+        <p class="codigo-error">404</p>
+        <h1 id="titulo-error">Página no encontrada</h1>
+        <p>La página que buscas no existe o ya no está disponible.</p>
+        <a class="boton enlace-boton" href="{{ url_for('paginas.inicio') }}">Volver al inicio</a>
+    </section>
+{% endblock %}

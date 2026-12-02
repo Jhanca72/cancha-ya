@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block titulo %}Administrar reservas · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <h1>Administrar reservas</h1>
+
+    <form class="formulario-filtros" method="get"
+          action="{{ url_for('panel_reservas.lista_reservas') }}">
+        <label class="campo" for="cancha_id">
+            Cancha
+            <select id="cancha_id" name="cancha_id">
+                <option value="">Todas</option>
+                {% for cancha in canchas %}
+                    <option value="{{ cancha.id }}"
+                            {% if cancha_seleccionada == cancha.id|string %}selected{% endif %}>
+                        {{ cancha.nombre }}{% if not cancha.activa %} (inactiva){% endif %}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+        <label class="campo" for="desde">
+            Fecha desde
+            <input id="desde" name="desde" type="date" value="{{ filtros.desde }}">
+        </label>
+        <label class="campo" for="hasta">
+            Fecha hasta
+            <input id="hasta" name="hasta" type="date" value="{{ filtros.hasta }}">
+        </label>
+        <label class="campo" for="estado">
+            Estado
+            <select id="estado" name="estado">
+                <option value="" {% if estado_seleccionado == "" %}selected{% endif %}>Todos</option>
+                <option value="activa" {% if estado_seleccionado == "activa" %}selected{% endif %}>Activa</option>
+                <option value="cancelada" {% if estado_seleccionado == "cancelada" %}selected{% endif %}>Cancelada</option>
+            </select>
+        </label>
+        <label class="campo" for="buscar">
+            Cliente (nombre o correo)
+            <input id="buscar" name="buscar" type="search" value="{{ filtros.buscar }}"
+                   placeholder="Nombre o correo">
+        </label>
+        <div class="acciones-filtros">
+            <button class="boton" type="submit">Filtrar</button>
+            <a class="boton boton-secundario"
+               href="{{ url_for('panel_reservas.lista_reservas') }}">
+                Limpiar filtros
+            </a>
+        </div>
+    </form>
+
+    <section class="resumen-reservas" aria-label="Resumen de resultados filtrados">
+        <article class="tarjeta-resumen">
+            <h2>Total de reservas</h2>
+            <p>{{ resumen.total_reservas }}</p>
+        </article>
+        <article class="tarjeta-resumen">
+            <h2>Activas</h2>
+            <p>{{ resumen.reservas_activas }}</p>
+        </article>
+        <article class="tarjeta-resumen">
+            <h2>Canceladas</h2>
+            <p>{{ resumen.reservas_canceladas }}</p>
+        </article>
+        <article class="tarjeta-resumen">
+            <h2>Ingresos activos</h2>
+            <p>${{ "%.2f"|format(resumen.ingresos_activos or 0) }}</p>
+        </article>
+    </section>
+
+    {% if elementos %}
+        <div class="tabla-contenedor">
+            <table class="tabla-canchas tabla-reservas-admin">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Cliente</th>
+                        <th scope="col">Cancha</th>
+                        <th scope="col">Fecha</th>
+                        <th scope="col">Horario</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Precio total</th>
+                        <th scope="col">Creada</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for elemento in elementos %}
+                        {% set reserva = elemento.reserva %}
+                        <tr>
+                            <td>{{ reserva.id }}</td>
+                            <td>
+                                {{ reserva.usuario.nombre }}<br>
+                                <span class="texto-secundario">{{ reserva.usuario.correo }}</span>
+                            </td>
+                            <td>{{ reserva.cancha.nombre }}</td>
+                            <td>{{ reserva.fecha.strftime("%d/%m/%Y") }}</td>
+                            <td>{{ reserva.hora_inicio.strftime("%H:%M") }} – {{ elemento.hora_fin.strftime("%H:%M") }}</td>
+                            <td>
+                                <span class="estado-etiqueta estado-{{ elemento.estado_visible }}">
+                                    {{ elemento.estado_visible|capitalize }}
+                                </span>
+                            </td>
+                            <td>${{ "%.2f"|format(reserva.precio_total) }}</td>
+                            <td>{{ reserva.fecha_creacion.strftime("%d/%m/%Y %H:%M") }}</td>
+                            <td>
+                                {% if elemento.puede_cancelar %}
+                                    <form method="post"
+                                          action="{{ url_for('panel_reservas.cancelar_reserva_admin', reserva_id=reserva.id) }}"
+                                          onsubmit="return confirm('¿Confirmas que deseas cancelar esta reserva?');">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        {% for nombre in ("cancha_id", "desde", "hasta", "estado", "buscar") %}
+                                            <input type="hidden" name="{{ nombre }}"
+                                                   value="{{ filtros[nombre] }}">
+                                        {% endfor %}
+                                        <input type="hidden" name="page" value="{{ paginacion.page }}">
+                                        <button class="boton boton-cancelar" type="submit">
+                                            Cancelar
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="texto-secundario">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="paginacion" aria-label="Paginación de reservas">
+            {% if paginacion.has_prev %}
+                <a class="boton boton-secundario"
+                   href="{{ url_for('panel_reservas.lista_reservas', page=paginacion.prev_num, **filtros_paginacion) }}">
+                    Anterior
+                </a>
+            {% endif %}
+            <span>Página {{ paginacion.page }} de {{ paginacion.pages }}</span>
+            {% if paginacion.has_next %}
+                <a class="boton boton-secundario"
+                   href="{{ url_for('panel_reservas.lista_reservas', page=paginacion.next_num, **filtros_paginacion) }}">
+                    Siguiente
+                </a>
+            {% endif %}
+        </nav>
+    {% else %}
+        <p class="sin-canchas">No hay reservas que coincidan con los filtros.</p>
+    {% endif %}
+{% endblock %}

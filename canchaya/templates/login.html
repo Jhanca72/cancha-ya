@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block titulo %}Iniciar sesión · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <h1>Iniciar sesión</h1>
+    <form class="formulario" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="campo" for="correo">
+            Correo electrónico
+            <input id="correo" name="correo" type="email" required autocomplete="email"
+                   value="{{ request.form.get('correo', '') }}">
+        </label>
+        <label class="campo" for="contrasena">
+            Contraseña
+            <input id="contrasena" name="contrasena" type="password" required
+                   autocomplete="current-password">
+        </label>
+        <button class="boton" type="submit">Iniciar sesión</button>
+    </form>
+{% endblock %}

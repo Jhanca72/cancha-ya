@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ titulo }} · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <h1>{{ titulo }}</h1>
+    <form class="formulario" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="campo" for="nombre">
+            Nombre
+            <input id="nombre" name="nombre" type="text" required maxlength="120"
+                   value="{{ request.form.get('nombre', cancha.nombre if cancha else '') }}">
+        </label>
+
+        <label class="campo" for="tipo">
+            Tipo
+            <select id="tipo" name="tipo" required>
+                <option value="">Selecciona un tipo</option>
+                {% for tipo in tipos_cancha %}
+                    <option value="{{ tipo }}" {% if tipo_seleccionado == tipo %}selected{% endif %}>
+                        {{ tipo }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label class="campo" for="precio_hora">
+            Precio por hora
+            <input id="precio_hora" name="precio_hora" type="number" min="0.01" step="0.01"
+                   required
+                   value="{{ request.form.get('precio_hora', cancha.precio_hora if cancha else '') }}">
+        </label>
+
+        {% set activa_seleccionada = request.form.get('activa') == 'on' if request.method == 'POST' else (cancha.activa if cancha else true) %}
+        <label class="campo campo-casilla" for="activa">
+            <input id="activa" name="activa" type="checkbox"
+                   {% if activa_seleccionada %}checked{% endif %}>
+            Cancha activa
+        </label>
+
+        <div class="acciones-formulario">
+            <button class="boton" type="submit">Guardar</button>
+            <a class="boton boton-secundario" href="{{ url_for('administracion.lista_canchas') }}">
+                Cancelar
+            </a>
+        </div>
+    </form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block titulo %}Error del servidor · CanchaYa{% endblock %}
+
+{% block contenido %}
+    <section class="tarjeta-error" aria-labelledby="titulo-error">
+        <p class="codigo-error">500</p>
+        <h1 id="titulo-error">Ocurrió un error</h1>
+        <p>No pudimos completar la solicitud. Inténtalo nuevamente más tarde.</p>
+        <a class="boton enlace-boton" href="{{ url_for('paginas.inicio') }}">Volver al inicio</a>
+    </section>
+{% endblock %}
